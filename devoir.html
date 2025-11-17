@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        img{
+            width: 300px;
+            height: 300px;
+            
+        }
+        .grpimg{
+            display: flex;
+            flex-direction: row;
+        }
+    </style>
+</head>
+<body>
+    <div id="image">
+  Hover over an image below to display here
+</div>
+
+<div class="grpimg">
+<img src="image1.jpg" alt="Image 1" class="thumb" onmouseover="upDate(this)" onmouseout="unDo()">
+<img src="image2.jpg" alt="Image 2" class="thumb" onmouseover="upDate(this)" onmouseout="unDo()">
+<img src="image3.jpg" alt="Image 3" class="thumb" onmouseover="upDate(this)" onmouseout="unDo()">
+</div>
+
+<script>
+function upDate(previewPic) {
+    console.log("Survol détecté !"); 
+    console.log(previewPic.alt); 
+    console.log(previewPic.src); 
+
+    document.getElementById('image').innerHTML = previewPic.alt;
+
+    document.getElementById('image').style.backgroundImage = `url('${previewPic.src}')`;
+}
+
+function unDo() {
+    document.getElementById('image').innerHTML = "Hover over an image below to display here";
+
+    document.getElementById('image').style.backgroundImage = "url('')";
+}
+
+</script>
+</body>
+</html>
